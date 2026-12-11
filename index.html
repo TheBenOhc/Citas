@@ -1,434 +1,331 @@
 <!DOCTYPE html>
-<html lang="es" class="dark scroll-smooth">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nacho | Agendemos una Cita</title>
-  
-  <!-- Tailwind CSS CDN -->
+  <title>Una cita con Nacho</title>
+  <meta name="description" content="Una cita con Nacho: agenda una cita de forma directa y rápida.">
+  <link rel="canonical" href="https://thebenohc.github.io/Citas/">
+  <link rel="icon" href="img/logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Una cita con Nacho">
+  <meta property="og:description" content="Una cita con Nacho">
+  <meta property="og:url" content="https://thebenohc.github.io/Citas/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Una cita con Nacho",
+    "url": "https://thebenohc.github.io/Citas/",
+    "inLanguage": "es"
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Canvas Confetti CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <script>
     tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            tinder: {
-              pink: '#fd267a',
-              orange: '#ff6036',
-              light: '#fd5068',
-            },
-            dark: {
-              bg: '#0e0e10',
-              card: '#16161a',
-              border: '#2c2c35',
-              input: '#1c1c21',
-            }
-          }
-        }
-      }
+      theme: { extend: {
+        fontFamily: { sans: ['"Space Grotesk"', 'sans-serif'], mono: ['"Space Mono"', 'monospace'] },
+        colors: { ink: '#111111', paper: '#FFFFFF', red1: '#FF2A1F', red2: '#C81D11', gris: '#7A7A7A' }
+      } }
     }
   </script>
   <style>
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .tinder-gradient {
-      background: linear-gradient(45deg, #fd267a, #ff6036);
-    }
-    .tinder-text-gradient {
-      background: linear-gradient(45deg, #fd267a, #ff6036);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    #mainHeader {
-      transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
-    }
-    @keyframes spin-slow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .animate-spin-slow {
-      animation: spin-slow 4s linear infinite;
-    }
-    /* Estilos profesionales para la Ruleta con porciones delimitadas */
-    .ruleta-wheel {
-      transition: transform 4s cubic-bezier(0.15, 0.95, 0.15, 1);
-      background: conic-gradient(
-        #fd267a 0deg 90deg,
-        #ff6036 90deg 180deg,
-        #3b82f6 180deg 270deg,
-        #10b981 270deg 360deg
-      );
-    }
+    body { background:#111111; color:#FFFFFF; }
+    .bw { border:3px solid #FFFFFF; }
+    .sh { box-shadow:6px 6px 0 #FF2A1F; }
+    .btn { border:3px solid #FFFFFF; box-shadow:5px 5px 0 #FF2A1F; transition:transform .1s, box-shadow .1s; font-weight:700; text-transform:uppercase; }
+    .btn:hover { transform:translate(3px,3px); box-shadow:2px 2px 0 #FF2A1F; }
+    .btn:active { transform:translate(5px,5px); box-shadow:0 0 0 #FF2A1F; }
+    .btn:disabled { opacity:.6; cursor:not-allowed; }
+    .field { width:100%; background:#111111; border:3px solid #FFFFFF; padding:.75rem 1rem; font-family:'Space Mono',monospace; font-size:.9rem; color:#FFFFFF; border-radius:0; color-scheme:dark; }
+    .field::placeholder { color:#7A7A7A; }
+    .field:focus { outline:none; background:#FF2A1F; border-color:#FFFFFF; }
+    .field:focus::placeholder { color:#FFFFFF; }
+    .field option { background:#111111; color:#FFFFFF; }
+    .no-scrollbar::-webkit-scrollbar { display:none; }
+    .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+    .grid-bg { background-image:linear-gradient(#FFFFFF14 1px,transparent 1px),linear-gradient(90deg,#FFFFFF14 1px,transparent 1px); background-size:44px 44px; }
+    .checker { background:conic-gradient(#FFFFFF 25%,#111111 0 50%,#FFFFFF 0 75%,#111111 0) 0 0/28px 28px; }
+    .checker-r { background:conic-gradient(#FF2A1F 25%,#111111 0 50%,#FF2A1F 0 75%,#111111 0) 0 0/24px 24px; }
+    .stroke-text { -webkit-text-stroke:2px #FFFFFF; color:transparent; }
+    .stack-title { text-shadow:5px 5px 0 #FF2A1F; }
+    .vert { writing-mode:vertical-rl; }
+    .marquee { animation:marq 22s linear infinite; white-space:nowrap; }
+    @keyframes marq { to { transform:translateX(-50%); } }
+    @keyframes spin-slow { to { transform:rotate(360deg); } }
+    .animate-spin-slow { animation:spin-slow 4s linear infinite; }
+    .float { animation:fl 6s ease-in-out infinite; }
+    @keyframes fl { 50% { transform:translateY(-10px) rotate(6deg); } }
+    .ruleta-wheel { transition:transform 4s cubic-bezier(0.15,0.95,0.15,1);
+      background:conic-gradient(#FF2A1F 0deg 90deg,#111111 90deg 180deg,#C81D11 180deg 270deg,#7A7A7A 270deg 360deg); }
+    .rl { position:absolute; left:50%; top:50%; width:0; height:0; }
+    .rl span { position:absolute; white-space:nowrap; color:#FFFFFF; font-weight:700; font-size:.8rem; font-family:'Space Mono',monospace; }
   </style>
 </head>
-<body class="bg-dark-bg text-zinc-100 font-sans antialiased selection:bg-tinder-pink selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+<body class="font-sans antialiased selection:bg-red1 selection:text-paper min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- Elemento de Audio de Fondo (Californication) -->
-  <audio id="bgMusic" loop preload="auto">
+  <!-- SVG reutilizables -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <symbol id="sphere" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="1">
+        <circle cx="50" cy="50" r="48"/>
+        <ellipse cx="50" cy="50" rx="48" ry="16"/><ellipse cx="50" cy="50" rx="48" ry="32"/>
+        <ellipse cx="50" cy="50" rx="16" ry="48"/><ellipse cx="50" cy="50" rx="32" ry="48"/>
+        <line x1="2" y1="50" x2="98" y2="50"/><line x1="50" y1="2" x2="50" y2="98"/>
+      </symbol>
+      <symbol id="rings" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="1">
+        <ellipse cx="50" cy="30" rx="46" ry="12"/><ellipse cx="50" cy="42" rx="46" ry="12"/>
+        <ellipse cx="50" cy="54" rx="46" ry="12"/><ellipse cx="50" cy="66" rx="46" ry="12"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 100 100"><path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40Z" fill="#FFFFFF"/></symbol>
+      <symbol id="burst" viewBox="0 0 100 100"><path d="M50 0 L58 28 L82 12 L72 40 L100 36 L78 54 L100 72 L72 66 L82 90 L58 76 L50 100 L42 76 L18 90 L28 66 L0 72 L22 54 L0 36 L28 40 L18 12 L42 28Z" fill="#FFFFFF"/></symbol>
+    </defs>
+  </svg>
+
+  <audio id="bgMusic" loop preload="none">
     <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
   </audio>
 
-  <!-- Botón Flotante de Música -->
-  <div class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-dark-card/90 backdrop-blur-md border border-dark-border px-4 py-2.5 rounded-full shadow-2xl cursor-pointer hover:border-tinder-pink transition-all group" onclick="toggleMusic()" id="musicToggleBtn">
-    <div class="w-8 h-8 rounded-full tinder-gradient flex items-center justify-center text-white text-xs shadow-md group-hover:scale-105 transition-transform" id="musicIconContainer">
-      <i class="fa-solid fa-music text-xs" id="musicIcon"></i>
+  <button type="button" onclick="toggleMusic()" id="musicToggleBtn" aria-label="Música de fondo" class="btn fixed bottom-4 right-4 z-50 bg-ink px-3 py-2 flex items-center gap-2">
+    <span id="musicIconContainer" class="w-7 h-7 bg-red1 flex items-center justify-center"><i class="fa-solid fa-music text-xs" id="musicIcon"></i></span>
+    <span class="text-xs font-mono" id="musicStatusText">Play</span>
+  </button>
+
+  <div id="indecisaPopup" class="fixed bottom-4 left-4 z-50 max-w-[16rem] bg-red1 bw sh p-3 translate-y-40 opacity-0 transition-all duration-500 cursor-pointer" style="box-shadow:6px 6px 0 #111111" onclick="mostrarRuleta()">
+    <div class="flex justify-between items-start mb-1">
+      <h5 class="text-xs font-bold uppercase">¿Indecisa con el plan? 🎰</h5>
+      <button type="button" onclick="event.stopPropagation(); closeIndecisaPopup()" aria-label="Cerrar" class="text-xs ml-2"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    <div class="text-left pr-1">
-      <p class="text-[10px] text-zinc-400 leading-none">Música de fondo</p>
-      <p class="text-xs font-bold text-white leading-tight" id="musicStatusText">Reproducir 🎵</p>
-    </div>
+    <p class="text-[11px] font-mono leading-snug">Si no sabés cuál elegir, tocá acá y girá la ruleta.</p>
   </div>
 
-  <!-- Glow Background Effects -->
-  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-r from-tinder-pink/15 to-tinder-orange/15 blur-[140px] rounded-full pointer-events-none -z-10"></div>
-
-  <!-- Popup Flotante "Indecisa con el plan" -->
-  <div id="indecisaPopup" class="fixed bottom-6 left-6 z-50 max-w-xs bg-dark-card border border-tinder-pink/50 rounded-2xl p-4 shadow-2xl transform translate-y-32 opacity-0 transition-all duration-500 flex items-start gap-3 cursor-pointer hover:border-tinder-pink" onclick="mostrarRuleta()">
-    <div class="w-9 h-9 rounded-full tinder-gradient flex items-center justify-center text-white flex-shrink-0 shadow">
-      <i class="fa-solid fa-dice text-sm"></i>
-    </div>
-    <div class="flex-grow pr-2">
-      <div class="flex items-center justify-between mb-1">
-        <h5 class="text-xs font-bold text-white">¿Indecisa con el plan? 🎰</h5>
-        <button onclick="event.stopPropagation(); closeIndecisaPopup()" class="text-zinc-500 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <p class="text-[11px] text-zinc-300 leading-snug">Si no sabés cuál elegir, hacé click acá y girá la ruleta.</p>
-    </div>
-  </div>
-
-  <!-- Navbar -->
-  <header id="mainHeader" class="sticky top-0 z-40 backdrop-blur-md bg-dark-bg/80 border-b border-dark-border/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 font-bold text-xl tracking-tight">
-        <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-tinder-pink shadow-md shadow-tinder-pink/30 flex-shrink-0 bg-dark-input">
-          <img src="img/nacho.jpeg" alt="Nacho" class="w-full h-full object-cover object-top" />
-        </div>
-        <span>Nacho<span class="text-tinder-pink">.</span></span>
+  <!-- Header -->
+  <header class="border-b-2 border-paper bg-ink/95 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-bold text-lg uppercase" aria-label="Una cita con Nacho">
+        <img src="img/logo.png" alt="Logo N" class="h-10 w-10 object-contain bg-paper p-0.5">
+        <span class="hidden sm:inline">Nacho<span class="text-red1">.</span></span>
       </a>
-      
-      <div class="flex items-center gap-4">
-        <a href="https://instagram.com/nacho.et10" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors bg-dark-card hover:bg-dark-border px-3.5 py-1.5 rounded-full border border-dark-border shadow-sm">
-          <i class="fa-brands fa-instagram text-tinder-pink"></i>
-          <span>@nacho.et10</span>
-        </a>
-      </div>
+      <nav class="flex items-center gap-4 sm:gap-8 font-mono text-[10px] sm:text-xs uppercase tracking-[0.25em]">
+        <a href="#hero" class="hover:text-red1">Inicio</a>
+        <a href="#step3" class="hover:text-red1">Pasiones</a>
+        <a href="#step4" class="hover:text-red1 hidden sm:inline">Detalles</a>
+        <a href="#agenda" class="bg-red1 px-3 py-1.5 bw">Agendar</a>
+      </nav>
     </div>
   </header>
 
   <main class="flex-grow">
-    
-    <!-- PASO 1: Hero & Swipe inicial -->
-    <section class="relative pt-12 pb-16 md:pt-16 md:pb-20 px-4 sm:px-6 max-w-5xl mx-auto text-center flex flex-col items-center justify-center min-h-[85vh]">
 
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6">
-        Agendemos la cita<span class="tinder-text-gradient">.</span>
-      </h1>
+    <!-- HERO -->
+    <section id="hero" class="relative grid-bg overflow-hidden">
+      <!-- decoración -->
+      <div class="checker-r absolute top-0 left-0 w-6 h-28 opacity-90" aria-hidden="true"></div>
+      <svg class="absolute top-24 left-[44%] w-9 h-9 float hidden md:block" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="absolute bottom-24 left-6 w-8 h-8 float" aria-hidden="true"><use href="#star"/></svg>
+      <div class="vert absolute right-2 top-10 text-red1 font-bold uppercase text-3xl sm:text-5xl tracking-wider hidden sm:block select-none" aria-hidden="true">Agendemos · Agendemos</div>
 
-      <p class="text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
-        Salgamos de la rutina. Ahora que se viene el tiempo lindo, tomemos un buen café o unas birras o si te copa escuchar buena música elegí un día y armemos un plan copado.
-      </p>
+      <div class="max-w-6xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center relative">
+        <div>
+          <p class="inline-block font-mono text-xs border-2 border-paper px-2 py-1 mb-5 uppercase tracking-widest">Agenda directa y rápida</p>
+          <h1 class="font-bold uppercase leading-[0.9] mb-5">
+            <span class="block text-5xl sm:text-7xl stack-title">Una cita</span>
+            <span class="block text-5xl sm:text-7xl stroke-text">con Nacho</span>
+          </h1>
+          <p class="font-mono text-sm sm:text-base leading-relaxed mb-6 max-w-md text-paper/90">
+            Una cita con Nacho es un plan simple: elegís un día, un horario y qué te copa hacer, café, unas birras, la cancha o un paseo por la rambla, y yo me encargo de confirmarlo. Sin vueltas, buena onda y cero rutina.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-8 font-mono text-xs uppercase">
+            <span class="border-2 border-paper px-2 py-1"><i class="fa-solid fa-code text-red1"></i> Developer</span>
+            <span class="border-2 border-paper px-2 py-1"><i class="fa-solid fa-mug-hot text-red1"></i> Café & Mate</span>
+            <span class="border-2 border-paper px-2 py-1"><i class="fa-solid fa-pizza-slice text-red1"></i> Pizza & Asado</span>
+            <span class="border-2 border-paper px-2 py-1"><i class="fa-solid fa-shirt text-red1"></i> Streetwear</span>
+          </div>
+          <div class="flex items-center gap-3 mb-2" aria-hidden="true">
+            <span class="w-14 h-14 checker"></span>
+            <span class="flex gap-1 text-paper"><svg class="w-4 h-4"><use href="#star"/></svg><svg class="w-4 h-4"><use href="#star"/></svg><svg class="w-4 h-4"><use href="#star"/></svg><svg class="w-4 h-4"><use href="#star"/></svg></span>
+          </div>
+        </div>
 
-      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
-        <span class="px-3 py-1.5 rounded-full bg-dark-card border border-dark-border text-xs text-zinc-300 flex items-center gap-1.5">
-          <i class="fa-solid fa-code text-tinder-pink"></i> Developer
-        </span>
-        <span class="px-3 py-1.5 rounded-full bg-dark-card border border-dark-border text-xs text-zinc-300 flex items-center gap-1.5">
-          <i class="fa-solid fa-mug-hot text-amber-500"></i> Café & Mate
-        </span>
-        <span class="px-3 py-1.5 rounded-full bg-dark-card border border-dark-border text-xs text-zinc-300 flex items-center gap-1.5">
-          <i class="fa-solid fa-pizza-slice text-tinder-orange"></i> Pizza & Asado
-        </span>
-        <span class="px-3 py-1.5 rounded-full bg-dark-card border border-dark-border text-xs text-zinc-300 flex items-center gap-1.5">
-          <i class="fa-solid fa-shirt text-purple-400"></i> Streetwear
-        </span>
+        <!-- Composición con foto recortada -->
+        <div class="relative mx-auto w-full max-w-md aspect-[4/5]">
+          <div class="absolute inset-x-[8%] top-[8%] aspect-square rounded-full bg-red1"></div>
+          <svg class="absolute -left-2 top-[10%] w-28 h-28 opacity-90" aria-hidden="true"><use href="#rings"/></svg>
+          <svg class="absolute right-0 top-[22%] w-32 h-32 opacity-90 float" aria-hidden="true"><use href="#sphere"/></svg>
+          <svg class="absolute left-[6%] top-[2%] w-10 h-10 float" aria-hidden="true"><use href="#burst"/></svg>
+          <svg class="absolute right-[10%] top-0 w-6 h-6" aria-hidden="true"><use href="#star"/></svg>
+          <img src="img/nacho-cutout.png" alt="Nacho sonriendo" class="relative z-10 w-full h-full object-contain object-bottom drop-shadow-[8px_8px_0_#111111]">
+        </div>
       </div>
 
-      <!-- Tarjeta Interactiva Swipe -->
-      <div class="bg-dark-card/80 backdrop-blur-md border border-dark-border/80 rounded-2xl p-6 max-w-xl w-full text-left shadow-xl relative overflow-hidden" id="swipeCard">
-        
-        <!-- Estado Normal -->
-        <div id="swipeNormalState">
-          <div class="flex items-center gap-4 mb-3">
-            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-tinder-pink shadow-md flex-shrink-0 bg-dark-input">
-              <img src="img/nacho.jpeg" alt="Nacho" class="w-full h-full object-cover object-top" />
-            </div>
-            <div>
-              <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                Nacho
-                <i class="fa-solid fa-circle-check text-tinder-pink text-sm"></i>
-              </h3>
-              <div class="flex items-center gap-2 text-xs text-zinc-400">
-                <a href="https://instagram.com/nacho.et10" target="_blank" class="hover:text-tinder-pink transition-colors flex items-center gap-1">
-                  <i class="fa-brands fa-instagram"></i> @nacho.et10
-                </a>
-                <span>•</span>
-                <span>Software Developer</span>
+      <!-- Swipe -->
+      <div class="max-w-6xl mx-auto px-4 pb-14">
+        <div class="bw sh bg-ink p-5 max-w-xl" id="swipeCard">
+          <div id="swipeNormalState">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-16 h-16 border-3 border-paper bw overflow-hidden flex-shrink-0 bg-paper">
+                <img src="img/nacho-standing.jpg" alt="Nacho" class="w-full h-full object-cover object-top">
+              </div>
+              <div>
+                <h2 class="text-xl font-bold uppercase flex items-center gap-2">Nacho <i class="fa-solid fa-circle-check text-red1 text-sm"></i></h2>
+                <p class="font-mono text-xs text-gris">Software Developer</p>
               </div>
             </div>
+            <p class="font-mono text-xs leading-relaxed mb-4">
+              Me dedico al desarrollo de software, pero en mis tiempos libres busco desconectar de las pantallas, salir a tomar algo y conocer gente nueva con buena onda.
+            </p>
+            <div class="flex gap-4 pt-4 border-t-2 border-paper">
+              <button type="button" onclick="swipePass()" aria-label="No me copa" class="btn flex-1 bg-ink py-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+              <button type="button" onclick="swipeLike()" aria-label="Me copa" class="btn flex-1 bg-red1 py-2"><i class="fa-solid fa-heart text-lg"></i></button>
+            </div>
           </div>
-          
-          <p class="text-sm text-zinc-300 leading-relaxed mb-4">
-            Me dedico al desarrollo de software, pero en mis tiempos libres busco desconectar de las pantallas, salir a tomar algo y conocer gente nueva con buena onda.
-          </p>
-
-          <div class="flex items-center justify-center gap-6 pt-2 border-t border-dark-border/60">
-            <button onclick="swipePass()" class="w-11 h-11 rounded-full bg-dark-input border border-dark-border text-zinc-400 hover:text-red-400 hover:border-red-400/50 flex items-center justify-center transition-all shadow">
-              <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-            <button onclick="swipeLike()" class="w-11 h-11 rounded-full bg-dark-input border border-dark-border text-tinder-pink hover:bg-tinder-pink hover:text-white flex items-center justify-center transition-all shadow shadow-tinder-pink/20">
-              <i class="fa-solid fa-heart text-lg"></i>
-            </button>
+          <div id="swipePassState" class="hidden text-center py-6">
+            <div class="w-14 h-14 bg-paper text-ink flex items-center justify-center mx-auto mb-3 text-xl"><i class="fa-solid fa-heart-crack"></i></div>
+            <h3 class="font-bold uppercase mb-1">Entiendo que no te haya copado</h3>
+            <p class="font-mono text-xs text-gris mb-4">Que tengas un excelente día.</p>
+            <button type="button" onclick="location.reload()" class="btn bg-ink px-4 py-2 text-xs">Volver a empezar</button>
           </div>
         </div>
-
-        <!-- Estado Pass (X) -->
-        <div id="swipePassState" class="hidden text-center py-8">
-          <div class="w-14 h-14 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center mx-auto mb-3 text-xl">
-            <i class="fa-solid fa-heart-crack"></i>
-          </div>
-          <h4 class="text-base font-bold text-white mb-2">Entiendo que no te haya copado</h4>
-          <p class="text-xs text-zinc-400 mb-5">Que tengas un excelente día.</p>
-          <button onclick="location.reload()" class="px-4 py-2 rounded-xl bg-dark-input border border-dark-border text-xs font-semibold text-zinc-300 hover:text-white transition-colors">
-            Volver a empezar
-          </button>
-        </div>
-
       </div>
-
     </section>
 
-    <!-- BLOQUE SIGUIENTE (Se despliega al hacer Like) -->
-    <div id="flowContent" class="hidden transition-all duration-700">
+    <!-- Marquee -->
+    <div class="bg-red1 border-y-2 border-paper overflow-hidden py-1.5 font-mono text-xs uppercase font-bold" aria-hidden="true">
+      <div class="marquee inline-block">
+        <span>★ Café ★ Birras ★ Cancha ★ Rambla ★ Café ★ Birras ★ Cancha ★ Rambla ★ Café ★ Birras ★ Cancha ★ Rambla ★ Café ★ Birras ★ Cancha ★ Rambla </span>
+        <span>★ Café ★ Birras ★ Cancha ★ Rambla ★ Café ★ Birras ★ Cancha ★ Rambla ★ Café ★ Birras ★ Cancha ★ Rambla ★ Café ★ Birras ★ Cancha ★ Rambla </span>
+      </div>
+    </div>
 
-      <!-- PASO 3: Pasiones & Artistas -->
-      <section id="step3" class="py-12 px-4 sm:px-6 max-w-4xl mx-auto text-left relative mb-12">
-        <div class="flex items-center justify-between mb-4 px-2">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-compact-disc text-tinder-pink"></i>
-            <h3 class="text-sm font-bold uppercase tracking-wider text-zinc-300">Mis Pasiones & Artistas</h3>
-          </div>
+    <!-- FLUJO -->
+    <div id="flowContent" class="hidden">
 
-          <div class="flex items-center gap-2">
-            <button onclick="scrollCarousel(-230)" class="w-8 h-8 rounded-full bg-dark-card border border-dark-border hover:border-tinder-pink text-zinc-300 hover:text-white flex items-center justify-center transition-colors shadow">
-              <i class="fa-solid fa-chevron-left text-xs"></i>
-            </button>
-            <button onclick="scrollCarousel(230)" class="w-8 h-8 rounded-full bg-dark-card border border-dark-border hover:border-tinder-pink text-zinc-300 hover:text-white flex items-center justify-center transition-colors shadow">
-              <i class="fa-solid fa-chevron-right text-xs"></i>
-            </button>
+      <!-- Pasiones -->
+      <section id="step3" class="px-4 py-14 max-w-6xl mx-auto">
+        <div class="flex items-center justify-between mb-5 gap-3">
+          <h2 class="text-2xl sm:text-4xl font-bold uppercase leading-none">
+            <span class="stroke-text">Mis</span> <span class="stack-title">pasiones</span>
+          </h2>
+          <div class="flex gap-2">
+            <button type="button" onclick="scrollCarousel(-230)" aria-label="Anterior" class="btn bg-ink w-10 h-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+            <button type="button" onclick="scrollCarousel(230)" aria-label="Siguiente" class="btn bg-ink w-10 h-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
           </div>
         </div>
 
-        <div id="carouselContainer" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 pt-1 snap-x snap-mandatory scroll-smooth mb-10">
-          
-          <!-- Club Nacional de Football -->
-          <div class="snap-start flex-shrink-0 w-52 bg-dark-card border border-dark-border hover:border-blue-500/50 rounded-2xl p-4 transition-all duration-300 group">
-            <div class="w-full h-44 rounded-xl bg-white border border-dark-border flex items-center justify-center mb-3 group-hover:scale-[1.02] transition-transform overflow-hidden shadow-lg p-2">
-              <img src="img/bolso.jpg" alt="Club Nacional de Football" class="w-full h-full object-contain" />
-            </div>
-            <h4 class="text-base font-bold text-white mb-1">Nacional</h4>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">C.N.de F.</span>
-            <p class="text-xs text-zinc-400 mt-2">Pasión tricolor incondicional.</p>
-          </div>
-
-          <!-- NTVG -->
-          <div class="snap-start flex-shrink-0 w-52 bg-dark-card border border-dark-border hover:border-emerald-500/50 rounded-2xl p-4 transition-all duration-300 group">
-            <div class="w-full h-44 rounded-xl bg-dark-input border border-dark-border flex items-center justify-center mb-3 group-hover:scale-[1.02] transition-transform overflow-hidden shadow-lg">
-              <img src="img/ntvg.jpg" alt="NTVG - Este fuerte viento que sopla" class="w-full h-full object-cover" />
-            </div>
-            <h4 class="text-base font-bold text-white mb-1">NTVG</h4>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Rock Nacional</span>
-            <p class="text-xs text-zinc-400 mt-2">Este fuerte viento que sopla.</p>
-          </div>
-
-          <!-- RHCP -->
-          <div class="snap-start flex-shrink-0 w-52 bg-dark-card border border-dark-border hover:border-red-500/50 rounded-2xl p-4 transition-all duration-300 group">
-            <div class="w-full h-44 rounded-xl bg-dark-input border border-dark-border flex items-center justify-center mb-3 group-hover:scale-[1.02] transition-transform overflow-hidden shadow-lg">
-              <img src="img/rhcp.jpg" alt="RHCP - Californication" class="w-full h-full object-cover" />
-            </div>
-            <h4 class="text-base font-bold text-white mb-1">RHCP</h4>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">Funk Rock</span>
-            <p class="text-xs text-zinc-400 mt-2">Californication y la vibra del rock.</p>
-          </div>
-
-          <!-- Duki -->
-          <div class="snap-start flex-shrink-0 w-52 bg-dark-card border border-dark-border hover:border-purple-500/50 rounded-2xl p-4 transition-all duration-300 group">
-            <div class="w-full h-44 rounded-xl bg-dark-input border border-dark-border flex items-center justify-center mb-3 group-hover:scale-[1.02] transition-transform overflow-hidden shadow-lg">
-              <img src="img/duko.jpg" alt="Duki - Rockstar" class="w-full h-full object-cover" />
-            </div>
-            <h4 class="text-base font-bold text-white mb-1">Duki</h4>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">Trap & Rock</span>
-            <p class="text-xs text-zinc-400 mt-2">Rockstar & modo diablo.</p>
-          </div>
-
-          <!-- Daddy Yankee -->
-          <div class="snap-start flex-shrink-0 w-52 bg-dark-card border border-dark-border hover:border-yellow-500/50 rounded-2xl p-4 transition-all duration-300 group">
-            <div class="w-full h-44 rounded-xl bg-dark-input border border-dark-border flex items-center justify-center mb-3 group-hover:scale-[1.02] transition-transform overflow-hidden shadow-lg">
-              <img src="img/daddy.jpg" alt="Daddy Yankee - Barrio Fino" class="w-full h-full object-cover" />
-            </div>
-            <h4 class="text-base font-bold text-white mb-1">Daddy Yankee</h4>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Reggaeton King</span>
-            <p class="text-xs text-zinc-400 mt-2">Barrio Fino, infaltable en la previa.</p>
-          </div>
-
+        <div id="carouselContainer" class="flex gap-5 overflow-x-auto no-scrollbar pb-6 pr-2 snap-x snap-mandatory scroll-smooth">
+          <article class="snap-start flex-shrink-0 w-52 bw sh bg-ink p-3">
+            <div class="w-full h-44 bg-paper mb-3 p-2"><img src="img/bolso.jpg" alt="Club Nacional de Football" class="w-full h-full object-contain"></div>
+            <h3 class="font-bold uppercase">Nacional</h3>
+            <span class="inline-block font-mono text-[10px] bg-red1 px-1 mt-1">C.N.de F.</span>
+            <p class="font-mono text-xs mt-2">Pasión tricolor incondicional.</p>
+          </article>
+          <article class="snap-start flex-shrink-0 w-52 bw sh bg-ink p-3">
+            <div class="w-full h-44 bg-ink mb-3"><img src="img/ntvg.jpg" alt="NTVG - Este fuerte viento que sopla" class="w-full h-full object-cover grayscale"></div>
+            <h3 class="font-bold uppercase">NTVG</h3>
+            <span class="inline-block font-mono text-[10px] bg-paper text-ink px-1 mt-1">Rock Nacional</span>
+            <p class="font-mono text-xs mt-2">Este fuerte viento que sopla.</p>
+          </article>
+          <article class="snap-start flex-shrink-0 w-52 bw sh bg-ink p-3">
+            <div class="w-full h-44 bg-ink mb-3"><img src="img/rhcp.jpg" alt="RHCP - Californication" class="w-full h-full object-cover grayscale"></div>
+            <h3 class="font-bold uppercase">RHCP</h3>
+            <span class="inline-block font-mono text-[10px] bg-red2 px-1 mt-1">Funk Rock</span>
+            <p class="font-mono text-xs mt-2">Californication y la vibra del rock.</p>
+          </article>
+          <article class="snap-start flex-shrink-0 w-52 bw sh bg-ink p-3">
+            <div class="w-full h-44 bg-ink mb-3"><img src="img/duko.jpg" alt="Duki - Rockstar" class="w-full h-full object-cover grayscale"></div>
+            <h3 class="font-bold uppercase">Duki</h3>
+            <span class="inline-block font-mono text-[10px] bg-gris px-1 mt-1">Trap & Rock</span>
+            <p class="font-mono text-xs mt-2">Rockstar & modo diablo.</p>
+          </article>
+          <article class="snap-start flex-shrink-0 w-52 bw sh bg-ink p-3">
+            <div class="w-full h-44 bg-ink mb-3"><img src="img/daddy.jpg" alt="Daddy Yankee - Barrio Fino" class="w-full h-full object-cover grayscale"></div>
+            <h3 class="font-bold uppercase">Daddy Yankee</h3>
+            <span class="inline-block font-mono text-[10px] bg-red1 px-1 mt-1">Reggaeton King</span>
+            <p class="font-mono text-xs mt-2">Barrio Fino, infaltable en la previa.</p>
+          </article>
         </div>
-
-        <div class="text-center animate-bounce opacity-50">
-          <a href="#step4" class="text-zinc-400 hover:text-white text-xs inline-flex flex-col items-center gap-1">
-            <span>Detalles importantes</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </a>
-        </div>
+        <div class="text-center mt-4"><a href="#step4" class="font-mono text-xs uppercase underline">Detalles importantes ↓</a></div>
       </section>
 
-      <!-- PASO 4: FAQs -->
-      <section id="step4" class="py-12 px-4 sm:px-6 max-w-xl mx-auto text-left mb-12">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-4 text-center">Detalles importantes</h3>
-        
-        <div class="space-y-3 mb-8">
-          <div class="bg-dark-card border border-dark-border rounded-2xl p-4 shadow-sm">
-            <h4 class="text-xs font-bold text-white mb-1 flex items-center gap-2">
-              <i class="fa-solid fa-location-dot text-tinder-pink"></i> ¿Dónde solemos vernos?
-            </h4>
-            <p class="text-xs text-zinc-400 pl-5">Por Pocitos, Punta Carretas o la rambla. Lugares copados para charlar tranqui.</p>
+      <!-- Detalles con póster -->
+      <section id="step4" class="px-4 py-14 bg-red1 border-y-2 border-paper">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+          <div class="bw bg-ink overflow-hidden" style="box-shadow:8px 8px 0 #111111">
+            <img src="img/nacho-poster.jpg" alt="Nacho, collage brutalista" class="w-full h-full object-cover">
           </div>
-
-          <div class="bg-dark-card border border-dark-border rounded-2xl p-4 shadow-sm">
-            <h4 class="text-xs font-bold text-white mb-1 flex items-center gap-2">
-              <i class="fa-solid fa-mug-hot text-amber-500"></i> ¿Mate, café o birra?
-            </h4>
-            <p class="text-xs text-zinc-400 pl-5">Depende de la hora y el clima. Todo suma si hay buena compañía y charla copada.</p>
-          </div>
-        </div>
-
-        <div class="text-center animate-bounce opacity-50">
-          <a href="#agenda" class="text-zinc-400 hover:text-white text-xs inline-flex flex-col items-center gap-1">
-            <span>Ir directo al formulario</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </a>
-        </div>
-      </section>
-
-      <!-- Ruleta Oculta -->
-      <section id="ruletaSection" class="py-12 px-4 sm:px-6 max-w-xl mx-auto text-center mb-12 hidden">
-        
-        <div class="bg-gradient-to-br from-dark-card via-dark-card to-dark-input border-2 border-tinder-pink/65 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-tinder-pink/25 relative overflow-hidden">
-          
-          <div class="w-12 h-12 rounded-full tinder-gradient flex items-center justify-center text-white text-lg mx-auto mb-3 shadow-lg shadow-tinder-pink/40">
-            <i class="fa-solid fa-dice"></i>
-          </div>
-
-          <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-1">
-            Ruleta de Planes 🎰
-          </h3>
-          <p class="text-xs text-zinc-300 mb-6">
-            ¡Hacé click en <span class="text-tinder-pink font-bold">GIRAR</span> al centro de la ruleta!
-          </p>
-
-          <!-- Contenedor Visual de la Ruleta -->
-          <div class="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto mb-6 flex items-center justify-center">
-            
-            <!-- Puntero superior fijo -->
-            <div class="absolute -top-3 z-30 text-white text-2xl filter drop-shadow-md">
-              <i class="fa-solid fa-caret-down"></i>
-            </div>
-
-            <!-- Rueda giratoria -->
-            <div id="ruletaWheel" class="ruleta-wheel w-full h-full rounded-full border-4 border-white/30 relative overflow-hidden shadow-2xl flex items-center justify-center">
-              
-              <!-- Etiquetas con colores asociados a cada porción -->
-              <div class="absolute inset-0 pointer-events-none text-white font-extrabold text-xs drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.9)]">
-                <span class="absolute top-4 left-1/2 -translate-x-1/2 text-pink-200">☕ Café</span>
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-orange-200">🍺 Birras</span>
-                <span class="absolute bottom-4 left-1/2 -translate-x-1/2 text-blue-200">🎟️ Cancha</span>
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-200">🌴 Rambla</span>
+          <div>
+            <h2 class="text-3xl sm:text-5xl font-bold uppercase leading-none mb-6">Detalles<br>importantes</h2>
+            <div class="space-y-4">
+              <div class="bg-ink bw p-4" style="box-shadow:6px 6px 0 #111111">
+                <h3 class="font-bold uppercase text-sm mb-1"><i class="fa-solid fa-location-dot text-red1"></i> ¿Dónde solemos vernos?</h3>
+                <p class="font-mono text-xs">En la rambla o por la zona, en lugares copados para charlar tranqui.</p>
               </div>
-              
-              <!-- Centro clickeable para girar -->
-              <div onclick="girarRuletaVisual()" class="w-16 h-16 rounded-full tinder-gradient border-2 border-white/80 flex items-center justify-center text-white font-black text-xs shadow-2xl z-20 cursor-pointer hover:scale-105 transition-transform animate-pulse">
-                GIRAR
+              <div class="bg-ink bw p-4" style="box-shadow:6px 6px 0 #111111">
+                <h3 class="font-bold uppercase text-sm mb-1"><i class="fa-solid fa-mug-hot text-red1"></i> ¿Mate, café o birra?</h3>
+                <p class="font-mono text-xs">Depende de la hora y el clima. Todo suma si hay buena compañía.</p>
               </div>
             </div>
+            <a href="#agenda" class="inline-block mt-6 font-mono text-xs uppercase underline">Ir directo al formulario ↓</a>
           </div>
-
-          <!-- Resultado y Botón para cargar en form -->
-          <div id="resultadoRuletaVisual" class="py-2.5 px-4 rounded-xl bg-dark-bg border border-tinder-pink text-white font-bold text-xs sm:text-sm mb-4 shadow-inner tinder-text-gradient">
-            ¡Hacé click en el centro para girar!
-          </div>
-
-          <div class="flex flex-col gap-2.5">
-            <button id="btnAceptarPlanRuleta" onclick="" class="w-full hidden bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-5 rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-emerald-600/30 items-center justify-center gap-2">
-              <i class="fa-solid fa-check"></i> Elegir este plan y agendar
-            </button>
-          </div>
-
         </div>
       </section>
 
-      <!-- PASO 5: Agenda Form Section -->
-      <section id="agenda" class="py-12 px-4 sm:px-6 max-w-xl mx-auto">
-        <div class="bg-dark-card border border-dark-border rounded-3xl p-6 sm:p-8 shadow-2xl relative">
-          
+      <!-- Ruleta -->
+      <section id="ruletaSection" class="hidden px-4 py-14 max-w-xl mx-auto text-center">
+        <div class="bw sh bg-ink p-6 sm:p-8">
+          <h2 class="text-3xl font-bold uppercase mb-1">Ruleta de planes 🎰</h2>
+          <p class="font-mono text-xs mb-6">Tocá <span class="bg-red1 px-1 font-bold">GIRAR</span> en el centro.</p>
+          <div class="relative w-60 h-60 sm:w-64 sm:h-64 mx-auto mb-6">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-30 text-paper text-3xl leading-none"><i class="fa-solid fa-caret-down"></i></div>
+            <div id="ruletaWheel" class="ruleta-wheel w-full h-full rounded-full border-4 border-paper relative overflow-hidden">
+              <div class="rl" style="transform:rotate(45deg)"><span style="top:-80px;left:0;transform:translate(-50%,-50%) rotate(-45deg)">☕ Café</span></div>
+              <div class="rl" style="transform:rotate(135deg)"><span style="top:-80px;left:0;transform:translate(-50%,-50%) rotate(-135deg)">🍺 Birras</span></div>
+              <div class="rl" style="transform:rotate(225deg)"><span style="top:-80px;left:0;transform:translate(-50%,-50%) rotate(-225deg)">🎟️ Cancha</span></div>
+              <div class="rl" style="transform:rotate(315deg)"><span style="top:-80px;left:0;transform:translate(-50%,-50%) rotate(-315deg)">🌴 Rambla</span></div>
+            </div>
+            <button type="button" onclick="girarRuletaVisual()" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 rounded-full bg-paper text-ink border-4 border-ink font-bold text-xs hover:bg-red1 hover:text-paper transition-colors">GIRAR</button>
+          </div>
+          <div id="resultadoRuletaVisual" class="bw bg-ink font-mono font-bold text-xs sm:text-sm py-3 px-4 mb-4">¡Tocá el centro para girar!</div>
+          <button type="button" id="btnAceptarPlanRuleta" class="btn hidden w-full bg-red1 py-3 px-5 text-sm items-center justify-center gap-2">
+            <i class="fa-solid fa-check"></i> Elegir este plan y agendar
+          </button>
+        </div>
+      </section>
+
+      <!-- Agenda -->
+      <section id="agenda" class="px-4 py-14 max-w-xl mx-auto">
+        <div class="bw sh bg-ink p-6 sm:p-8">
           <div class="mb-6 text-center">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-              Agendemos una cita
-            </h2>
-            <p class="text-xs sm:text-sm text-zinc-400">
-              Completá tus datos y armemos un plan para estos días.
-            </p>
+            <h2 class="text-3xl sm:text-4xl font-bold uppercase mb-2">Agendemos una cita</h2>
+            <p class="font-mono text-xs text-paper/80">Completá tus datos y armemos un plan para estos días.</p>
           </div>
 
           <form id="appointmentForm" action="https://formspree.io/f/xkjjadze" method="POST" onsubmit="handleSubmit(event)" class="space-y-5">
-            
             <div>
-              <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
-                Tu Nombre *
-              </label>
-              <input type="text" id="name" name="nombre" required placeholder="¿Cómo te llamás?" class="w-full bg-dark-input border border-dark-border rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-tinder-pink transition-colors text-sm">
+              <label for="name" class="block font-mono text-xs font-bold uppercase mb-2">Tu nombre *</label>
+              <input type="text" id="name" name="nombre" required placeholder="¿Cómo te llamás?" class="field">
             </div>
-
             <div>
-              <label for="contact" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
-                Instagram o WhatsApp *
-              </label>
-              <input type="text" id="contact" name="contacto" required placeholder="@tu_usuario o 09x xxx xxx" class="w-full bg-dark-input border border-dark-border rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-tinder-pink transition-colors text-sm">
+              <label for="contact" class="block font-mono text-xs font-bold uppercase mb-2">Instagram o WhatsApp *</label>
+              <input type="text" id="contact" name="contacto" required placeholder="@tu_usuario o 09x xxx xxx" class="field">
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="date" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
-                  Fecha Tentativa *
-                </label>
-                <!-- Validación min agregada dinámicamente -->
-                <input type="date" id="date" name="fecha" required class="w-full bg-dark-input border border-dark-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-tinder-pink transition-colors text-sm">
+                <label for="date" class="block font-mono text-xs font-bold uppercase mb-2">Fecha tentativa *</label>
+                <input type="date" id="date" name="fecha" required class="field">
               </div>
-
               <div>
-                <label for="time" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
-                  Horario *
-                </label>
-                <!-- Select limpio solo con horarios -->
-                <select id="time" name="hora" required class="w-full bg-dark-input border border-dark-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-tinder-pink transition-colors text-sm">
+                <label for="time" class="block font-mono text-xs font-bold uppercase mb-2">Horario *</label>
+                <select id="time" name="hora" required class="field">
                   <option value="" disabled selected>Elegí horario</option>
                   <option value="17:00">17:00</option>
                   <option value="19:00">19:00</option>
@@ -437,12 +334,9 @@
                 </select>
               </div>
             </div>
-
             <div>
-              <label for="plan" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
-                Tipo de Plan Preferido *
-              </label>
-              <select id="plan" name="plan" required class="w-full bg-dark-input border border-dark-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-tinder-pink transition-colors text-sm">
+              <label for="plan" class="block font-mono text-xs font-bold uppercase mb-2">Tipo de plan preferido *</label>
+              <select id="plan" name="plan" required class="field">
                 <option value="" disabled selected>¿Qué te copa hacer?</option>
                 <option value="Café & Charla">☕ Café & Charla tranqui</option>
                 <option value="Unas Birras">🍺 Unas birras para descontracturar</option>
@@ -450,251 +344,167 @@
                 <option value="Paseo por la rambla">🌴 Paseo por la rambla</option>
               </select>
             </div>
-
             <div>
-              <label for="notes" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
-                Contame...
-              </label>
-              <textarea id="notes" name="mensaje" rows="3" placeholder="contame si preferís algún lugar en especial o algún detalle..." class="w-full bg-dark-input border border-dark-border rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-tinder-pink transition-colors text-sm resize-none"></textarea>
+              <label for="notes" class="block font-mono text-xs font-bold uppercase mb-2">Contame...</label>
+              <textarea id="notes" name="mensaje" rows="3" placeholder="Contame si preferís algún lugar en especial o algún detalle..." class="field resize-none"></textarea>
             </div>
-
-            <button type="submit" id="submitBtn" class="w-full tinder-gradient hover:opacity-90 text-white font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shadow-lg shadow-tinder-pink/25 flex items-center justify-center gap-2 text-sm mt-6">
-              <span>Confirmar y Enviar Solicitud</span>
-              <i class="fa-solid fa-paper-plane"></i>
+            <button type="submit" id="submitBtn" class="btn w-full bg-red1 py-3.5 px-6 flex items-center justify-center gap-2 text-sm">
+              <span>Confirmar y enviar solicitud</span><i class="fa-solid fa-paper-plane"></i>
             </button>
-
           </form>
 
-          <!-- Success Message Screen -->
           <div id="successState" class="hidden text-center py-8">
-            <div class="w-16 h-16 rounded-full bg-tinder-pink/20 text-tinder-pink border border-tinder-pink/40 flex items-center justify-center mx-auto mb-4 text-2xl animate-bounce">
-              <i class="fa-solid fa-check"></i>
-            </div>
-            <h3 class="text-2xl font-extrabold text-white mb-2">¡Cita Solicitada!</h3>
-            <p class="text-sm text-zinc-300 mb-6 max-w-sm mx-auto">
-              ¡De más! Ya me llegó tu propuesta al mail. Te escribo a tu Instagram/WhatsApp en breve para confirmar el horario.
-            </p>
-            <a href="https://instagram.com/nacho.et10" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-dark-input border border-dark-border text-sm font-semibold text-white hover:border-tinder-pink transition-colors">
-              <i class="fa-brands fa-instagram text-tinder-pink"></i>
-              <span>Ver mi Instagram @nacho.et10</span>
-            </a>
+            <div class="w-16 h-16 bg-red1 bw flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid fa-check"></i></div>
+            <h3 class="text-2xl font-bold uppercase mb-2">¡Cita solicitada!</h3>
+            <p class="font-mono text-sm max-w-sm mx-auto">¡De más! Ya me llegó tu propuesta al mail. Te escribo en breve para confirmar el horario.</p>
           </div>
-
         </div>
       </section>
 
-    </div> <!-- Fin del flujo -->
-
+    </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-dark-border/60 py-8 px-4 text-center text-xs text-zinc-500">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p>© Nacho — Montevideo, Uruguay</p>
-      <div class="flex items-center gap-4">
-        <a href="https://instagram.com/nacho.et10" target="_blank" class="hover:text-zinc-300 transition-colors">
-          <i class="fa-brands fa-instagram text-base"></i>
-        </a>
-      </div>
-    </div>
+  <footer class="border-t-2 border-paper py-6 px-4 text-center font-mono text-xs uppercase">
+    <p>© Una cita con Nacho</p>
   </footer>
 
   <script>
-    // Control de audio nativo al hacer clic en el botón flotante
     let isPlaying = false;
+    const CONF = ['#FF2A1F', '#C81D11', '#111111', '#7A7A7A', '#FFFFFF'];
+
+    function setMusicUI(on) {
+      document.getElementById('musicStatusText').textContent = on ? 'Pausa' : 'Play';
+      document.getElementById('musicIcon').className = on ? 'fa-solid fa-pause text-xs' : 'fa-solid fa-music text-xs';
+      document.getElementById('musicIconContainer').classList.toggle('animate-spin-slow', on);
+    }
 
     function toggleMusic() {
       const audio = document.getElementById('bgMusic');
-      const statusText = document.getElementById('musicStatusText');
-      const icon = document.getElementById('musicIcon');
-      const iconContainer = document.getElementById('musicIconContainer');
-
-      if (isPlaying) {
-        audio.pause();
-        isPlaying = false;
-        statusText.textContent = "Reproducir 🎵";
-        icon.className = "fa-solid fa-music text-xs";
-        iconContainer.classList.remove('animate-spin-slow');
-      } else {
-        audio.play().then(() => {
-          isPlaying = true;
-          statusText.textContent = "Pausar música";
-          icon.className = "fa-solid fa-pause text-xs";
-          iconContainer.classList.add('animate-spin-slow');
-        }).catch(error => {
-          console.log("Error al reproducir audio:", error);
-          alert("Hacé clic de nuevo para habilitar el sonido.");
-        });
+      if (isPlaying) { audio.pause(); isPlaying = false; setMusicUI(false); }
+      else {
+        audio.play().then(() => { isPlaying = true; setMusicUI(true); })
+          .catch(() => alert('Hacé clic de nuevo para habilitar el sonido.'));
       }
     }
 
-    // Header dinámico por scroll
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('mainHeader');
-      let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      
-      if (scrollTop > 40) {
-        header.style.opacity = '0';
-        header.style.transform = 'translateY(-100%)';
-        header.style.visibility = 'hidden';
-      } else {
-        header.style.opacity = '1';
-        header.style.transform = 'translateY(0)';
-        header.style.visibility = 'visible';
-      }
-    });
+    function localToday() {
+      const d = new Date();
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().split('T')[0];
+    }
 
-    // Aparición automática del popup "Indecisa" a los 3.5 segundos y validación de fecha mínima
+    function refreshTimeOptions() {
+      const dateVal = document.getElementById('date').value;
+      const sel = document.getElementById('time');
+      const now = new Date();
+      const isToday = dateVal === localToday();
+      Array.from(sel.options).forEach(opt => {
+        if (/^\d\d:\d\d$/.test(opt.value)) opt.disabled = isToday && parseInt(opt.value, 10) <= now.getHours();
+      });
+      if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = '';
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
-        const popup = document.getElementById('indecisaPopup');
-        if(popup) popup.classList.remove('translate-y-32', 'opacity-0');
+        const p = document.getElementById('indecisaPopup');
+        if (p) p.classList.remove('translate-y-40', 'opacity-0');
       }, 3500);
-
-      // Asignar la fecha de hoy como mínimo en el input de fecha
-      const today = new Date().toISOString().split('T')[0];
       const dateInput = document.getElementById('date');
-      if (dateInput) {
-        dateInput.setAttribute('min', today);
-      }
+      dateInput.setAttribute('min', localToday());
+      dateInput.addEventListener('change', refreshTimeOptions);
     });
 
     function closeIndecisaPopup() {
-      const popup = document.getElementById('indecisaPopup');
-      if(popup) popup.classList.add('translate-y-32', 'opacity-0');
+      const p = document.getElementById('indecisaPopup');
+      if (p) p.classList.add('translate-y-40', 'opacity-0');
     }
 
-    // Swipe perfiles
     function swipePass() {
-      document.getElementById('swipeCard').innerHTML = `
-        <div class="text-center py-6 animate-in fade-in duration-300">
-          <div class="w-14 h-14 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center mx-auto mb-3 text-xl">
-            <i class="fa-solid fa-heart-crack"></i>
-          </div>
-          <h4 class="text-base font-bold text-white mb-2">Entiendo que no te haya copado</h4>
-          <p class="text-xs text-zinc-400 mb-5">Que tengas un excelente día.</p>
-          <button onclick="location.reload()" class="px-4 py-2 rounded-xl bg-dark-input border border-dark-border text-xs font-semibold text-zinc-300 hover:text-white transition-colors">
-            Volver a empezar
-          </button>
-        </div>
-      `;
+      document.getElementById('swipeNormalState').classList.add('hidden');
+      document.getElementById('swipePassState').classList.remove('hidden');
       document.getElementById('flowContent').classList.add('hidden');
     }
 
     function swipeLike() {
       document.getElementById('flowContent').classList.remove('hidden');
-      
       if (!isPlaying) {
-        const audio = document.getElementById('bgMusic');
-        audio.play().then(() => {
-          isPlaying = true;
-          document.getElementById('musicStatusText').textContent = "Pausar música";
-          document.getElementById('musicIcon').className = "fa-solid fa-pause text-xs";
-          document.getElementById('musicIconContainer').classList.add('animate-spin-slow');
-        }).catch(e => console.log(e));
+        document.getElementById('bgMusic').play()
+          .then(() => { isPlaying = true; setMusicUI(true); })
+          .catch(e => console.log(e));
       }
-
-      confetti({ particleCount: 60, spread: 70, origin: { y: 0.4 } });
-      
-      setTimeout(() => {
-        document.getElementById('step3').scrollIntoView({ behavior: 'smooth' });
-      }, 200);
+      confetti({ particleCount: 60, spread: 70, origin: { y: 0.4 }, colors: CONF });
+      setTimeout(() => document.getElementById('step3').scrollIntoView({ behavior: 'smooth' }), 200);
     }
 
-    // Mostrar ruleta al hacer click en el popup flotante
     function mostrarRuleta() {
       closeIndecisaPopup();
-      const ruletaSec = document.getElementById('ruletaSection');
-      ruletaSec.classList.remove('hidden');
-      ruletaSec.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('flowContent').classList.remove('hidden');
+      const s = document.getElementById('ruletaSection');
+      s.classList.remove('hidden');
+      s.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Ruleta de Planes Visual con 4 Opciones Exactas
-    const planesRuleta = [
-      'Café & Charla', 
-      'Unas Birras', 
-      'Ir a la cancha', 
-      'Paseo por la rambla'
-    ];
-
-    let currentRotation = 0;
-    let isSpinning = false;
+    const planesRuleta = ['Café & Charla', 'Unas Birras', 'Ir a la cancha', 'Paseo por la rambla'];
+    let currentRotation = 0, isSpinning = false;
 
     function girarRuletaVisual() {
       if (isSpinning) return;
       isSpinning = true;
-
       const wheel = document.getElementById('ruletaWheel');
       const resEl = document.getElementById('resultadoRuletaVisual');
-      const btnAceptar = document.getElementById('btnAceptarPlanRuleta');
-      
-      resEl.textContent = "🎲 Girando...";
-      btnAceptar.classList.add('hidden');
-      btnAceptar.classList.remove('flex');
-
-      // Calcular giro aleatorio (entre 5 y 8 vueltas completas + ángulo aleatorio)
-      const randomDegree = Math.floor(Math.random() * 360) + 1800;
-      currentRotation += randomDegree;
+      const btn = document.getElementById('btnAceptarPlanRuleta');
+      resEl.textContent = '🎲 Girando...';
+      btn.classList.add('hidden'); btn.classList.remove('flex');
+      currentRotation += Math.floor(Math.random() * 360) + 1800;
       wheel.style.transform = `rotate(${currentRotation}deg)`;
-
       setTimeout(() => {
-        const normalizedDegree = (360 - (currentRotation % 360)) % 360;
-        let index = Math.floor(normalizedDegree / 90);
-        const elegido = planesRuleta[index];
-
+        const normalized = (360 - (currentRotation % 360)) % 360;
+        const elegido = planesRuleta[Math.floor(normalized / 90)];
         resEl.textContent = `✨ ¡El destino eligió: ${elegido}!`;
-        btnAceptar.setAttribute('onclick', `selectPlan('${elegido}')`);
-        btnAceptar.classList.remove('hidden');
-        btnAceptar.classList.add('flex');
+        btn.onclick = () => selectPlan(elegido);
+        btn.classList.remove('hidden'); btn.classList.add('flex');
         isSpinning = false;
-        confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 } });
+        confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 }, colors: CONF });
       }, 4000);
     }
 
     function scrollCarousel(offset) {
-      const container = document.getElementById('carouselContainer');
-      container.scrollBy({ left: offset, behavior: 'smooth' });
+      document.getElementById('carouselContainer').scrollBy({ left: offset, behavior: 'smooth' });
     }
 
     function selectPlan(planName) {
-      const planSelect = document.getElementById('plan');
-      if (planSelect) {
-        planSelect.value = planName;
-        document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
-      }
+      const sel = document.getElementById('plan');
+      if (sel) { sel.value = planName; document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' }); }
     }
 
     async function handleSubmit(event) {
       event.preventDefault();
-      
       const form = event.target;
       const btn = document.getElementById('submitBtn');
-      const originalBtnText = btn.innerHTML;
-      
+      const original = btn.innerHTML;
+      const dateVal = document.getElementById('date').value;
+      const timeVal = document.getElementById('time').value;
+      if (dateVal < localToday()) { alert('Elegí una fecha de hoy en adelante.'); return; }
+      if (dateVal === localToday() && /^\d\d:\d\d$/.test(timeVal) && parseInt(timeVal, 10) <= new Date().getHours()) {
+        alert('Ese horario ya pasó. Elegí otro.'); return;
+      }
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Enviando...`;
-
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
       try {
-        const data = new FormData(form);
         const response = await fetch(form.action, {
-          method: form.method,
-          body: data,
-          headers: { 'Accept': 'application/json' }
+          method: form.method, body: new FormData(form), headers: { 'Accept': 'application/json' }
         });
-
         if (response.ok) {
-          confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+          confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 }, colors: CONF });
           form.classList.add('hidden');
           document.getElementById('successState').classList.remove('hidden');
         } else {
-          alert('Hubo un pequeño problema al enviar. Podés intentarlo de nuevo o escribirme directo a Instagram @nacho.et10');
-          btn.disabled = false;
-          btn.innerHTML = originalBtnText;
+          alert('Hubo un pequeño problema al enviar. Podés intentarlo de nuevo.');
+          btn.disabled = false; btn.innerHTML = original;
         }
-      } catch (error) {
-        alert('Error de conexión. Podés intentarlo de nuevo o escribirme a Instagram @nacho.et10');
-        btn.disabled = false;
-        btn.innerHTML = originalBtnText;
+      } catch (e) {
+        alert('Error de conexión. Podés intentarlo de nuevo.');
+        btn.disabled = false; btn.innerHTML = original;
       }
     }
   </script>
